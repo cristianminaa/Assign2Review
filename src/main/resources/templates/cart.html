@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Book Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            max-width: 700px;
+        }
+        h1 {
+            text-align: center;
+        }
+        form.add-book-form, form.remove-book-form {
+            margin-bottom: 20px;
+        }
+        form.add-book-form input {
+            padding: 8px;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        td.price {
+            text-align: right;
+        }
+        td.remove-btn {
+            text-align: center;
+        }
+        button.remove, button.checkout {
+            padding: 6px 12px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button.remove {
+            background-color: #d9534f;
+            border: none;
+            color: white;
+            border-radius: 3px;
+        }
+        button.remove:hover {
+            background-color: #c9302c;
+        }
+        button.checkout {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1.2rem;
+            padding: 12px;
+        }
+        button.checkout:hover {
+            background-color: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/navigation :: navbar"></div>
+<h1>Book Cart</h1>
+
+<!-- Cart Table -->
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Authors</th>
+        <th>ISBN</th>
+        <th>Price</th>
+        <th>Remove</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book, iterStat : ${books}">
+        <td th:text="${book.bookName}">Sample Title</td>
+        <td th:text="${book.authorName}">Sample Authors</td>
+        <td th:text="${book.isbn}">1234567890</td>
+        <td class="price" th:text="${#numbers.formatDecimal(book.price, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+        <td class="remove-btn">
+            <form class="remove-book-form" th:action="@{/cart/remove}" method="post">
+                <!-- Send a unique identifier or index to remove -->
+                <input type="hidden" name="index" th:value="${iterStat.index}" />
+                <button type="submit" class="remove">Remove</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(books)}">
+        <td colspan="5" style="text-align:center; font-style: italic;">Your cart is empty</td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Total price -->
+<div id="total" style="font-weight: bold; font-size: 1.2rem; text-align: right;">
+    Total: $<span th:text="${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">0.00</span>
+</div>
+
+<!-- Checkout button -->
+<form th:action="@{/checkout}" method="post">
+    <button type="submit" class="checkout">Checkout</button>
+</form>
+
+</body>
+</html>

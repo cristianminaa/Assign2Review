@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar">
+    <ul>
+        <li><a th:href="@{/}">Home</a></li>
+        <li th:if="${loggedInUser == null}">
+            <a th:href="@{/login}">Login</a>
+        </li>
+        <li th:if="${loggedInUser != null}">
+            <a th:href="@{/logout}">Logout</a>
+        </li>
+        <li><a th:href="@{/cart}">Cart</a></li>
+    </ul>
+</nav>
+</body>
+</html>

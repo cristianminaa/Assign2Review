@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Book Store</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+</head>
+<body>
+
+<h1>Register a new account</h1>s
+<div th:replace="fragments/navigation :: navbar"></div>
+
+<div class="center">
+    <form th:action="@{/register}" method="post" th:object="${account}">
+        <table class="center">
+            <tr>
+                <th>First Name:</th>
+                <td>
+                    <input type="text" th:field="*{firstName}" size="45"/>
+                    <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" style="color:red"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Last Name:</th>
+                <td>
+                    <input type="text" th:field="*{lastName}" size="45"/>
+                    <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" style="color:red"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Phone Number:</th>
+                <td>
+                    <input type="text" th:field="*{phoneNumber}" size="45"/>
+                    <div th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" style="color:red"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Address:</th>
+                <td>
+                    <input type="text" th:field="*{address}" size="45"/>
+                    <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}" style="color:red"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Date Of Birth:</th>
+                <td>
+                    <input type="text" th:field="*{dateOfBirth}" size="45"/>
+                    <div th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}" style="color:red"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Password:</th>
+                <td>
+                    <input type="password" th:field="*{password}" size="45"/>
+                    <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></div>
+                </td>
+            </tr>
+
+            <!-- General Error -->
+            <tr th:if="${error}">
+                <td colspan="2" style="color: red; text-align: center;" th:text="${error}"></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit">Register</button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    Already have an account? <a th:href="@{/login}">Log in</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+</body>
+</html>

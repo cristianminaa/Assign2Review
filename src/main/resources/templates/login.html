@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books Store Application</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+</head>
+<body>
+<h1>LOG IN</h1>
+
+
+<div class="center">
+
+    <form th:action="@{/login}"
+          method="post"
+          th:object="${account}">
+            <table>
+                <th>Phone Number:</th>
+
+                <td>
+                    <input type="text" th:field="*{phoneNumber}" size="45"/>
+                </td>
+
+
+                <th>Password:</th>
+                <td>
+                    <input type="text" th:field="*{password}" size="45"/>
+                </td>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit">Log In</button>
+                </td>
+
+
+                <td colspan="2" style="text-align: center;">
+                    No account? Register <a th:href="@{/register}">Here</a>
+                </td>
+            </table>
+        </form>
+
+
+
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+</head>
+<body>
+<h1>Checkout</h1>
+
+<form th:action="@{/submitOrder}" method="post" th:object="${order}">
+    <fieldset>
+        <legend>Payment Details</legend>
+        <label for="cardName">Cardholder Name:</label>
+        <input type="text" id="cardName" th:field="*{cardName}" required /><br/>
+
+        <label for="cardNumber">Card Number:</label>
+        <input type="text" id="cardNumber" th:field="*{cardNumber}" required /><br/>
+
+        <label for="expiry">Expiry Date:</label>
+        <input type="text" id="expiry" th:field="*{expiry}" placeholder="MM/YY" required /><br/>
+
+        <label for="cvv">CVV:</label>
+        <input type="text" id="cvv" th:field="*{cvv}" required /><br/>
+    </fieldset>
+
+    <fieldset>
+        <legend>Shipping Address</legend>
+        <input type="radio" id="useExisting" name="useExistingAddress" value="true" checked
+               th:field="*{useExistingAddress}"/>
+        <label for="useExisting">Use existing address</label><br/>
+
+        <input type="radio" id="newAddress" name="useExistingAddress" value="false"
+               th:field="*{useExistingAddress}"/>
+        <label for="newAddress">Enter new address:</label><br/>
+
+        <textarea id="newAddressField" th:field="*{newAddress}" placeholder="Enter new shipping address here"></textarea>
+    </fieldset>
+
+    <p><strong>Total to pay:</strong> $<span th:text="${totalPrice}">0.00</span></p>
+
+    <button type="submit">Submit Order</button>
+</form>
+</body>
+</html>
